@@ -1657,7 +1657,9 @@ describe("routerChat", () => {
 
     expect(thrown).toBeInstanceOf(RouterClientError);
     expect(thrown).toMatchObject({ code: "http", status: 503 });
-    expect((thrown as Error).message).toBe("vAPI Router returned HTTP 503.");
+    expect((thrown as Error).message).toBe(
+      'The vAPI Router could not get an answer for model "provider/model" (HTTP 503). Its provider may be unavailable. Try again later, or pick another model from `vapi router models`.',
+    );
     expect((thrown as Error).message).not.toContain(ROUTER_KEY);
   });
 });
