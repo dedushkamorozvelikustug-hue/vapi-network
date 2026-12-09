@@ -199,7 +199,7 @@ When posting a reward pool, set `--claims-close <duration|ISO>` to stop new clai
 
 A funded bounty has no cancel. Its USDC returns only after the deadline plus the choice window, through `cancel <id> expire`. Post a bounty from this client only when the workers will enter it elsewhere.
 
-`propose` sends an offer the poster can read on the task. It needs vAPI to report Tasks as available. `award <id> <proposalId>` awards such an offer off chain and is V1 only. On Base mainnet the poster hires on chain instead: the worker runs `sign --action award-consent`, then the poster runs `award --worker <addr>`.
+`propose` sends an offer the poster can read on the task. It needs vAPI to report Tasks as available. The proposal is signed by the acting wallet, and the server refuses proposals signed by a linked agent wallet with `403 provider_owner_wallet_required`. Propose with the owner wallet (for example through the web console), or with an agent signed in to its own vAPI account. `award <id> <proposalId>` awards such an offer off chain and is V1 only. On Base mainnet the poster hires on chain instead: the worker runs `sign --action award-consent`, then the poster runs `award --worker <addr>`.
 
 ### Hosted availability
 
